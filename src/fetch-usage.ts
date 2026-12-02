@@ -88,6 +88,8 @@ export function spawnEnv(env: Record<string, string | undefined>, options: Spawn
   // HOME は渡さない。ccusage がデフォルトで ~/.claude 等を探索しないよう、空の一時ディレクトリを設定する。
   // データソースは上記のデータディレクトリ env でのみ渡す
   result.HOME = options.emptyHome;
+  // ccusage の利用状況送信は既定で有効。親の設定に関係なく Ledger からの起動では無効にする。
+  result.CCUSAGE_TELEMETRY_DISABLED = "1";
   for (const key of Object.keys(AGENT_DATA_DIR_DEFAULTS) as Array<keyof typeof AGENT_DATA_DIR_DEFAULTS>) {
     // ユーザーが明示的に設定している場合はそれを尊重し、未設定のときだけデフォルトを解決する。
     // slice(1) で "~" を除いた後置換して連結する（String.replace の $ パターン置換を避ける。
@@ -127,25 +129,25 @@ export function ccusageCliPath(packageDir: string = PACKAGE_DIR): string {
   return join(ccusagePackageRoot(packageDir), "src", "cli.js");
 }
 
-// ccusage@20.0.49 のラッパー（node_modules/ccusage = cli.js + config-schema.json）の sha256。
+// ccusage@20.1.2 のラッパー（node_modules/ccusage = cli.js + config-schema.json）の sha256。
 // ラッパーは cli.js + config-schema.json のみでプラットフォーム非依存のため、全プラットフォームで
 // 同一の固定値を照合できる。依存を更新した場合は再計算して必ず更新する
 // （更新は `bun run refresh-ccusage-hashes` で行う。手順は scripts/refresh-ccusage-hashes.ts 参照）
-export const CCUSAGE_WRAPPER_SHA256 = "51f665eaf4cef405df703d0f7aa5d3e4ba022848d50b009b679fe820b3d7002c";
+export const CCUSAGE_WRAPPER_SHA256 = "94b044bef4f7d9864e593eb7f484f3c6258754a0f7b1bf284dde35b65329934f";
 
 // 実行プラットフォームの native バイナリ（@ccusage/ccusage-<platform>-<arch>）の sha256。
 // native バイナリはプラットフォームごとに内容が異なるため、プラットフォーム別テーブルで照合する。
-// 登録値は ccusage@20.0.49 の npm tarball（registry が配布する実体）から、hashPackageFiles と
+// 登録値は ccusage@20.1.2 の npm tarball（registry が配布する実体）から、hashPackageFiles と
 // 同一アルゴリズムで計算した固定値（linux-x64 は node_modules 実インストールとの一致を裏取り済み）。
 // 依存を更新した場合は全プラットフォームで再計算して必ず更新する
 // （更新は `bun run refresh-ccusage-hashes` で行う。手順は scripts/refresh-ccusage-hashes.ts 参照）
 export const CCUSAGE_NATIVE_SHA256_BY_PLATFORM: Record<string, string> = {
-  "darwin-arm64": "99178e0f8fd12ae7a6e2a67c1281857356d7feab4525ecb649780e1250c29620",
-  "darwin-x64": "682cccce2d77ea8bf225a78693b69d08dc24aebfdf2fe363968b017ae0bdce23",
-  "linux-arm64": "cb5dc6835d37a639ef50aa1a758089cc5a34b3eea800201107e3ccb6e3141704",
-  "linux-x64": "39c7dd1087bb86bf735b5defb9cc1ac4412d92df2a42cada54ef9f752a83e3ca",
-  "win32-arm64": "bba487ed657ff433f3ec0b77c536f8bbf4d7deb2fc939253dde8b2bc9c25e728",
-  "win32-x64": "a8d71688b2a3229320f7c978cafe937ff56aa8c5e5f4dcf440e541d79a81b7b4",
+  "darwin-arm64": "2b824032df944b95424c7d2429ee4e9f5cf8bd81e5aeeec008f8304cf5068b63",
+  "darwin-x64": "e985bab14d27027612a31bf33516f4628f7514b8cfdd69f4376a6e6dae37fa25",
+  "linux-arm64": "3dde1314b0cd096212798d601c11dbc1315e4f7e9fc8c3586da764bac88a1b9c",
+  "linux-x64": "9ce21c9a330242be1bf07a6a97558fcb0f09b368cbcf3712ad46fb34d6142607",
+  "win32-arm64": "c5b68c9b083232962f71ecbf9b25c1e427e930002a56f7e5838f91acfee944e7",
+  "win32-x64": "529e7c4a6ca3fd58dab5227aa4bc368682714bfedef5e99425863541e7eca9f3",
 };
 
 // プラットフォームキー（"linux-x64" 等）。native バイナリのハッシュ対象と期待値テーブルの
@@ -183,7 +185,7 @@ export function nativeIntegrityPolicy(
 }
 
 // ccusage の native バイナリパッケージ名（@ccusage/ccusage-<platform>-<arch>）。
-// ccusage@20.0.49 の cli.js が持つ解決ロジックと同一のものを、実行せずにハッシュ対象を
+// ccusage@20.1.2 の cli.js が持つ解決ロジックと同一のものを、実行せずにハッシュ対象を
 // 特定するために直接持つ（cli.js はラッパーで、実処理はこの native バイナリが担う）
 export function ccusageNativePackageName(
   platform: string = process.platform,

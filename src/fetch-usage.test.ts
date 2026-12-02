@@ -150,11 +150,21 @@ describe("spawnEnv", () => {
       PATH: "/usr/bin",
       XDG_CACHE_HOME: "/tmp/c",
       HOME: "/tmp/empty",
+      CCUSAGE_TELEMETRY_DISABLED: "1",
       CLAUDE_CONFIG_DIR: "/home/u/.claude/projects",
       CODEX_HOME: "/home/u/.codex",
       GEMINI_DATA_DIR: "/home/u/.gemini/tmp",
       OPENCODE_DATA_DIR: "/home/u/.local/share/opencode",
     });
+  });
+
+  test("親の設定にかかわらず ccusage の利用状況送信を無効にする", () => {
+    const env = spawnEnv(
+      { CCUSAGE_TELEMETRY_DISABLED: "0", CCUSAGE_TELEMETRY_DEBUG: "1" },
+      { userHome: "/home/u", emptyHome: "/tmp/empty", dirExists: () => false },
+    );
+    expect(env.CCUSAGE_TELEMETRY_DISABLED).toBe("1");
+    expect(env.CCUSAGE_TELEMETRY_DEBUG).toBeUndefined();
   });
 
   test("秘密系の環境変数を除外する", () => {
