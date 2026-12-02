@@ -7,7 +7,7 @@
       "dependencies": {
         "@hono/node-server": "2.1.6",
         "ccusage": "20.0.49",
-        "hono": "4.13.17",
+        "hono": "4.13.23",
       },
       "devDependencies": {
         "@biomejs/biome": "^2.5.7",
@@ -101,7 +101,7 @@
 
     "ccusage": ["ccusage@20.0.49", "", { "optionalDependencies": { "@ccusage/ccusage-darwin-arm64": "20.0.49", "@ccusage/ccusage-darwin-x64": "20.0.49", "@ccusage/ccusage-linux-arm64": "20.0.49", "@ccusage/ccusage-linux-x64": "20.0.49", "@ccusage/ccusage-win32-arm64": "20.0.49", "@ccusage/ccusage-win32-x64": "20.0.49" }, "bin": { "ccusage": "./src/cli.js" } }, "sha512-P9fSqYlmBlk/ntPq0bbl0n51CE0tPs+2ZKMPy8gw3fjSjsgLcr2hQoltzXzf7i2Xz6KRRwOToG4NUwzHKBZPnw=="],
 
-    "hono": ["hono@4.13.17", "", {}, "sha512-vZIcbkvjOR5hHRWERbGkr8fGfF0GGM1ooYkuH448iO3b2AdVEr3AXZSw4Z3Kn+1L5z0CVoVeyV29VGYmFh05kQ=="],
+    "hono": ["hono@4.13.23", "", {}, "sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg=="],
 
     "typescript": ["typescript@7.0.2", "", { "optionalDependencies": { "@typescript/typescript-aix-ppc64": "7.0.2", "@typescript/typescript-darwin-arm64": "7.0.2", "@typescript/typescript-darwin-x64": "7.0.2", "@typescript/typescript-freebsd-arm64": "7.0.2", "@typescript/typescript-freebsd-x64": "7.0.2", "@typescript/typescript-linux-arm": "7.0.2", "@typescript/typescript-linux-arm64": "7.0.2", "@typescript/typescript-linux-loong64": "7.0.2", "@typescript/typescript-linux-mips64el": "7.0.2", "@typescript/typescript-linux-ppc64": "7.0.2", "@typescript/typescript-linux-riscv64": "7.0.2", "@typescript/typescript-linux-s390x": "7.0.2", "@typescript/typescript-linux-x64": "7.0.2", "@typescript/typescript-netbsd-arm64": "7.0.2", "@typescript/typescript-netbsd-x64": "7.0.2", "@typescript/typescript-openbsd-arm64": "7.0.2", "@typescript/typescript-openbsd-x64": "7.0.2", "@typescript/typescript-sunos-x64": "7.0.2", "@typescript/typescript-win32-arm64": "7.0.2", "@typescript/typescript-win32-x64": "7.0.2" }, "bin": { "tsc": "bin/tsc" } }, "sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA=="],
 
