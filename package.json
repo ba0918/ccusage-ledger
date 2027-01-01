@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@hono/node-server": "2.1.11",
-    "ccusage": "20.1.2",
+    "ccusage": "20.1.7",
     "hono": "5.0.6"
   }
 }
